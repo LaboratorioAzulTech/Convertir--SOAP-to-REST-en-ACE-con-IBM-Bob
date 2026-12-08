@@ -1,0 +1,115 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "TemperatureConverterREST",
+    "description": "TemperatureConverterREST",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "/temperatureconverterrest/v1"
+    }
+  ],
+  "paths": {
+    "/ctof": {
+      "post": {
+        "summary": "Convert Celsius to Fahrenheit",
+        "description": "Accepts a temperature value in Celsius and returns the equivalent in Fahrenheit.",
+        "operationId": "CtoF",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CtoFRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful conversion",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CtoFResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ftoc": {
+      "post": {
+        "summary": "Convert Fahrenheit to Celsius",
+        "description": "Accepts a temperature value in Fahrenheit and returns the equivalent in Celsius.",
+        "operationId": "FtoC",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FtoCRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful conversion",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FtoCResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CtoFRequest": {
+        "type": "object",
+        "properties": {
+          "TemperatureInC": {
+            "type": "number",
+            "description": "Temperature value in Celsius"
+          }
+        },
+        "required": ["TemperatureInC"]
+      },
+      "CtoFResponse": {
+        "type": "object",
+        "properties": {
+          "TemperatureInF": {
+            "type": "number",
+            "description": "Temperature value in Fahrenheit"
+          }
+        }
+      },
+      "FtoCRequest": {
+        "type": "object",
+        "properties": {
+          "TemperatureInF": {
+            "type": "number",
+            "description": "Temperature value in Fahrenheit"
+          }
+        },
+        "required": ["TemperatureInF"]
+      },
+      "FtoCResponse": {
+        "type": "object",
+        "properties": {
+          "TemperatureInC": {
+            "type": "number",
+            "description": "Temperature value in Celsius"
+          }
+        }
+      }
+    }
+  }
+}

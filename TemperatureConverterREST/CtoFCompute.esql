@@ -1,0 +1,19 @@
+CREATE COMPUTE MODULE CtoFCompute
+	CREATE FUNCTION Main() RETURNS BOOLEAN
+	BEGIN
+		-- Copy message properties
+		SET OutputRoot.Properties = InputRoot.Properties;
+
+		-- Build JSON output with Fahrenheit result
+		-- Formula: F = (C * 9/5) + 32
+		CREATE LASTCHILD OF OutputRoot DOMAIN 'JSON';
+		CREATE FIELD OutputRoot.JSON.Data;
+
+		DECLARE tempC DECIMAL;
+		SET tempC = CAST(InputRoot.JSON.Data.TemperatureInC AS DECIMAL);
+
+		SET OutputRoot.JSON.Data.TemperatureInF = (tempC * 9.0 / 5.0) + 32.0;
+
+		RETURN TRUE;
+	END;
+END MODULE;
